@@ -1,0 +1,22 @@
+spring:
+  aplication:
+    name: teds
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/Bikes
+    username: content
+    password: 12345678
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  thymeleaf:
+    cache: false
+
+server:
+  port: 8080

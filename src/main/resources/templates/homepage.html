@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<!-- Additional head fragment -->
+<th:block th:replace="fragments/head :: head"></th:block>
+<body>
+<!-- Header fragment -->
+<th:block th:replace="fragments/header :: header"></th:block>
+
+<!-- Dynamic Content Wrapper -->
+<div class="container" id="content">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="page-content">
+
+                <!-- Banner -->
+                <div class="main-banner">
+                    <div class="row">
+                        <div class="col-lg-7">
+                            <div class="header-text">
+                                <h6>Welcome To Bikes Setup Show Off</h6>
+                                <h4><em>List </em>  Bike</h4>
+                                <div class="main-button">
+                                    <a hx-get="/form" hx-target="#content">Add Your Bike</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Most Popular Section (static for now) -->
+                <div class="most-popular">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="heading-section">
+                                <h4>Most Popular Right Now</h4>
+                            </div>
+
+                            <div id="popular-list">
+                                <div class="row" >
+
+                                    <div class="col-lg-3 col-sm-6"
+                                         th:each="c : ${contents}"
+
+                                         th:onclick="'window.location.href=\'/detail/' + ${c.id} + '\';'">
+
+                                        <div class="flex flex-col items-center justify-center item
+                bg-white rounded-lg shadow-md p-4
+                hover:shadow-lg hover:-translate-y-1 transition-all duration-200 cursor-pointer">
+
+                                            <img th:if="${c.imagePath != null}"
+                                                 th:src="@{${c.imagePath}}"
+                                                 alt="Content Image"
+                                                 class="w-full h-[350px] object-cover rounded"/>
+
+                                            <h4 class="mt-3 text-lg font-semibold" th:text="${c.title}"></h4>
+
+                                            <span class="text-gray-600 mt-1"
+                                                  th:text="${@utilityBean.truncate(c.description, 15)}"></span>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="main-button">
+                                <a href="#" hx-get="#" hx-target="#content">Discover Popular</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer fragment -->
+<th:block th:replace="fragments/footer :: footer"></th:block>
+
+<!-- Scripts -->
+<th:block th:replace="fragments/script :: script"></th:block>
+</body>
+</html>

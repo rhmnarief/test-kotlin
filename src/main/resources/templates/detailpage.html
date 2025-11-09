@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<!-- Additional head fragment -->
+<th:block th:replace="fragments/head :: head"></th:block>
+<body>
+<!-- Header fragment -->
+
+<div class="container mx-auto py-10">
+
+    <div class="shadow-lg rounded-lg p-6">
+
+        <!-- Title -->
+        <h1 class="text-3xl font-bold mb-4" th:text="${content.title}">Bike Title</h1>
+
+        <!-- Image (if exists) -->
+        <div th:if="${content.imagePath}">
+            <img th:src="@{${content.imagePath}}"
+                 alt="Content Image"
+                 class="max-w-[500px] max-h-[350px] object-cover rounded mx-auto"/>
+        </div>
+        <!-- Description -->
+        <div class="mb-6">
+            <h2 class="text-xl font-semibold mb-2">Description</h2>
+            <p class="text-gray-700" th:text="${content.description}">
+                Bike description goes here.
+            </p>
+        </div>
+
+        <!-- Back button -->
+        <div class="mt-10">
+            <a href="/"
+               class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+                Back to Browse
+            </a>
+            <button class="btn btn-danger"
+                    th:onclick="'window.location.href=\'/form/' + ${content.id} + '\';'">
+                Edit
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- Footer fragment -->
+<th:block th:replace="fragments/footer :: footer"></th:block>
+
+<!-- Scripts -->
+<th:block th:replace="fragments/script :: script"></th:block>
+</body>
+</html>
+
